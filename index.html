@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f8f2">
+  <title>Community Farm &amp; Production Club</title>
+  <style>
+    :root {
+      --forest: #234b3b;
+      --leaf: #4f8061;
+      --mint: #e3eee3;
+      --cream: #f7f8f2;
+      --sun: #e9b95e;
+      --ink: #20362e;
+      --muted: #64756d;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--cream); font-family: "Trebuchet MS", Arial, sans-serif; }
+    a { color: inherit; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 20px; max-width: 1120px; margin: auto; padding: 20px 24px; }
+    .brand { color: var(--forest); font-weight: 800; letter-spacing: .02em; text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: 22px; }
+    nav a { color: var(--muted); font-size: .9rem; text-decoration: none; }
+    nav a:hover { color: var(--forest); }
+    .theme-toggle { padding: 9px 13px; border: 1px solid #d8e4d8; border-radius: 999px; color: var(--forest); background: white; cursor: pointer; font: inherit; font-size: .85rem; font-weight: 700; }
+    .hero { position: relative; overflow: hidden; padding: clamp(68px, 12vw, 142px) 24px; color: white; background: linear-gradient(120deg, #234b3b, #4f8061); }
+    .hero::after { content: "✳"; position: absolute; right: 8%; bottom: -90px; color: rgb(255 255 255 / 8%); font-size: clamp(220px, 40vw, 440px); line-height: 1; }
+    .hero-inner { position: relative; z-index: 1; max-width: 1060px; margin: auto; }
+    .eyebrow { color: #f5d68d; font-size: .76rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+    h1 { max-width: 760px; margin: 18px 0; font-size: clamp(3rem, 8.5vw, 6.4rem); line-height: .98; letter-spacing: -.05em; }
+    .hero p { max-width: 620px; color: #e0ebe3; font-size: 1.1rem; line-height: 1.8; }
+    .button { display: inline-block; margin-top: 18px; padding: 14px 21px; border-radius: 999px; color: var(--forest); background: #f5d68d; font-weight: 800; text-decoration: none; }
+    .button:hover { background: white; }
+    main { max-width: 1060px; margin: auto; padding: 0 24px 70px; }
+    section { padding-top: 78px; scroll-margin-top: 24px; }
+    .section-label { margin: 0 0 12px; color: var(--leaf); font-size: .72rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h2 { margin: 0 0 16px; color: var(--forest); font-size: clamp(2.1rem, 5vw, 3.5rem); letter-spacing: -.03em; }
+    .lead { max-width: 720px; color: var(--muted); font-size: 1.05rem; line-height: 1.85; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+    .card { min-height: 190px; padding: 24px; border: 1px solid #e0e9df; border-radius: 20px; background: white; box-shadow: 0 10px 28px rgb(35 75 59 / 5%); }
+    .card-icon { display: grid; width: 44px; height: 44px; margin-bottom: 18px; place-items: center; border-radius: 14px; color: var(--forest); background: var(--mint); font-size: 1.25rem; }
+    .card h3 { margin: 0 0 9px; color: var(--forest); font-size: 1.45rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .94rem; line-height: 1.7; }
+    .team-search { display: grid; gap: 8px; max-width: 440px; margin-top: 22px; color: var(--forest); font-size: .9rem; font-weight: 700; text-align: left; }
+    .team-search input { width: 100%; padding: 13px 15px; border: 1px solid #d5e2d5; border-radius: 12px; color: var(--ink); background: white; font: inherit; }
+    .team-select { margin-top: 18px; padding: 10px 14px; border: 1px solid #cbdccc; border-radius: 999px; color: var(--forest); background: var(--mint); cursor: pointer; font: inherit; font-size: .85rem; font-weight: 800; }
+    .team-select[aria-pressed="true"] { color: white; background: var(--leaf); }
+    .team-status { min-height: 24px; color: var(--leaf); font-size: .9rem; }
+    .no-teams { display: none; color: var(--muted); }
+    .event { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 20px; margin-top: 25px; padding: 22px; border-radius: 20px; background: white; }
+    .datebox { min-width: 70px; padding: 11px; border-radius: 14px; color: var(--forest); background: var(--mint); text-align: center; }
+    .datebox strong { display: block; font-size: 1.4rem; }
+    .datebox span { font-size: .7rem; font-weight: 800; letter-spacing: .1em; }
+    .event h3 { margin: 0 0 6px; color: var(--forest); font-size: 1.4rem; }
+    .event p { margin: 0; color: var(--muted); line-height: 1.6; }
+    .event a { color: var(--leaf); font-size: .9rem; font-weight: 800; text-decoration: none; }
+    .join { padding: clamp(28px, 6vw, 54px); border-radius: 26px; color: white; background: var(--forest); }
+    .join h2 { color: white; }
+    .join p { max-width: 650px; color: #d8e5dc; line-height: 1.8; }
+    .join .button { color: var(--forest); }
+    .payment-form { display: grid; gap: 14px; max-width: 560px; margin-top: 24px; padding: 24px; border: 1px solid #e0e9df; border-radius: 20px; background: white; }
+    .payment-form label { display: grid; gap: 8px; color: var(--forest); font-weight: 700; }
+    .payment-form input { width: 100%; padding: 13px 15px; border: 1px solid #d5e2d5; border-radius: 12px; color: var(--ink); background: white; font: inherit; }
+    .payment-status { min-height: 24px; margin: 0; color: var(--muted); }
+    footer { padding: 26px 24px; color: var(--muted); border-top: 1px solid #e1e8df; text-align: center; font-size: .85rem; }
+    body.dark { --forest: #d9ebdf; --leaf: #a9d4b5; --mint: #2d4939; --cream: #15221c; --sun: #f0cb7c; --ink: #edf5ef; --muted: #bfd0c4; background: var(--cream); color: var(--ink); }
+    body.dark .topbar, body.dark footer { background: #15221c; }
+    body.dark nav a { color: #bfd0c4; }
+    body.dark .card, body.dark .event { border-color: #344c3d; background: #203329; }
+    body.dark .theme-toggle, body.dark .team-search input { border-color: #496451; color: var(--ink); background: #203329; }
+    body.dark .join { background: #263f31; }
+    @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } .event { grid-template-columns: auto 1fr; } .event > a { grid-column: 2; } }
+    @media (max-width: 500px) { .topbar { align-items: flex-start; flex-direction: column; } nav { gap: 15px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <!-- Replace with your project or community name. -->
+      <a class="brand" href="#home">COMMUNITY FARM CLUB</a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a><a href="#farm-activities">Farm activities</a><a href="#rewards">Reward levels</a><a href="#tracker">Points demo</a><a href="#members">Members</a><a href="#subscribe">Subscribe</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">🌙 Dark mode</button>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <p class="eyebrow">Women · Youth · Farming · Community</p>
+      <h1>Grow together. Harvest more.</h1>
+      <p>A community club for learning practical farming skills, improving production, sharing knowledge, and celebrating members’ progress.</p>
+      <a class="button" href="#farm-activities">Explore farm activities ↓</a>
+    </div>
+  </section>
+
+  <main>
+    <section id="about">
+      <p class="section-label">Why we’re here</p>
+      <h2>Learn, produce, and grow as a team.</h2>
+      <p class="lead">The Community Farm &amp; Production Club brings women and young people together to build farming skills, improve household and group production, and explore ways to reduce waste and market what they grow. Plan activities with local agricultural extension workers and experienced farmers.</p>
+    </section>
+
+    <section id="goals">
+      <p class="section-label">Our focus</p>
+      <h2>What the club supports</h2>
+      <div class="cards">
+        <article class="card"><div class="card-icon" aria-hidden="true">✦</div><h3>Learn by doing</h3><p>Share practical skills through demonstrations, farm visits, and group practice.</p></article>
+        <article class="card"><div class="card-icon" aria-hidden="true">◎</div><h3>Improve production</h3><p>Plan crop, livestock, soil, and water activities suited to local conditions.</p></article>
+        <article class="card"><div class="card-icon" aria-hidden="true">♡</div><h3>Recognize effort</h3><p>Celebrate verified participation, teamwork, learning, and production milestones.</p></article>
+      </div>
+    </section>
+
+    <section id="farm-activities">
+      <p class="section-label">Ways to take part</p>
+      <h2>Farm activities</h2>
+      <p class="lead">Choose activities that fit your community, season, land, and resources. The club can add or remove activities as its plans develop.</p>
+      <div class="cards">
+        <article class="card"><div class="card-icon" aria-hidden="true">♧</div><h3>Field crops</h3><p>Planning, land preparation, seed selection, planting, weeding, crop care, pest monitoring, harvesting, and yield records.</p></article>
+        <article class="card"><div class="card-icon" aria-hidden="true">✿</div><h3>Vegetables &amp; fruit</h3><p>Kitchen gardens, vegetables, fruit trees, seedling nurseries, transplanting, pruning, harvesting, and garden planning.</p></article>
+        <article class="card"><div class="card-icon" aria-hidden="true">♙</div><h3>Livestock &amp; poultry</h3><p>Animal housing, feeding, clean water, daily care, hygiene, record keeping, and getting guidance from a qualified animal-health worker.</p></article>
+        <article class="card"><div class="card-icon" aria-hidden="true">♻</div><h3>Soil &amp; compost</h3><p>Compost making, mulching, soil cover, erosion prevention, manure handling, and learning about soil health.</p></article>
+        <article class="card"><div class="card-icon" aria-hidden="true">≈</div><h3>Water &amp; climate</h3><p>Water-saving methods, rainwater collection, irrigation planning, drainage, and preparing for changing weather.</p></article>
+        <article class="card"><div class="card-icon" aria-hidden="true">▤</div><h3>Harvest &amp; markets</h3><p>Sorting, drying, storage, reducing post-harvest loss, value addition, budgeting, group marketing, and sales records.</p></article>
+        <article class="card"><div class="card-icon" aria-hidden="true">♧</div><h3>Trees &amp; agroforestry</h3><p>Tree nurseries, planting, care, windbreaks, and combining trees with crops where suitable.</p></article>
+        <article class="card"><div class="card-icon" aria-hidden="true">♧</div><h3>Bees &amp; pollinators</h3><p>Learn about pollinator-friendly growing and beekeeping with trained local guidance.</p></article>
+        <article class="card"><div class="card-icon" aria-hidden="true">≈</div><h3>Fish &amp; aquaculture</h3><p>Explore fish farming where water, local conditions, and expert support make it suitable.</p></article>
+        <article class="card"><div class="card-icon" aria-hidden="true">▧</div><h3>Farm tools &amp; safety</h3><p>Care for shared tools, learn safe handling, and plan equipment use and maintenance.</p></article>
+        <article class="card"><div class="card-icon" aria-hidden="true">▤</div><h3>Farm planning &amp; records</h3><p>Track activities, inputs, costs, harvests, and sales to support informed decisions.</p></article>
+      </div>
+    </section>
+
+    <section id="members">
+      <p class="section-label">The people behind it</p>
+      <h2>People who help the club grow</h2>
+      <p class="lead">Add names only with each person’s permission. You can also use roles instead of names.</p>
+      <div class="cards">
+        <article class="card"><div class="card-icon" aria-hidden="true">♧</div><h3>Community mentor</h3><p>Shares experience and supports group learning.</p></article>
+        <article class="card"><div class="card-icon" aria-hidden="true">✿</div><h3>Workshop helper</h3><p>Helps welcome people and organize activities.</p></article>
+        <article class="card"><div class="card-icon" aria-hidden="true">✦</div><h3>Club member</h3><p>Learns, shares ideas, and takes part in projects.</p></article>
+      </div>
+    </section>
+
+    <section id="clans">
+      <p class="section-label">Find your group</p>
+      <h2>Choose a farm team</h2>
+      <p class="lead">Search for an activity area and choose a team that interests you.</p>
+      <label class="team-search" for="teamSearch">Search the teams
+        <input id="teamSearch" type="search" placeholder="Try “vegetables” or “livestock”" autocomplete="off">
+      </label>
+      <p class="team-status" id="teamStatus" aria-live="polite">Choose a team that interests you.</p>
+      <div class="cards" id="teamGrid">
+        <article class="card team-card"><div class="card-icon" aria-hidden="true">Ⅰ</div><h3>Crop &amp; garden team</h3><p>Grow field crops, vegetables, fruit, and seedlings.</p><button class="team-select" type="button" data-team="Crop & garden" aria-pressed="false">I’m interested</button></article>
+        <article class="card team-card"><div class="card-icon" aria-hidden="true">Ⅱ</div><h3>Livestock team</h3><p>Learn animal care, poultry, feeding, and farm records.</p><button class="team-select" type="button" data-team="Livestock" aria-pressed="false">I’m interested</button></article>
+        <article class="card team-card"><div class="card-icon" aria-hidden="true">Ⅲ</div><h3>Soil, water &amp; markets</h3><p>Explore compost, water care, storage, and group marketing.</p><button class="team-select" type="button" data-team="Soil, water & markets" aria-pressed="false">I’m interested</button></article>
+      </div>
+      <p class="no-teams" id="noTeams">No teams match that search. Try another word.</p>
+    </section>
+
+    <section id="rewards">
+      <p class="section-label">Celebrate progress</p>
+      <h2>Farm achievement levels</h2>
+      <p class="lead">Points are a recognition idea, not cash. Organizers should verify activity records and publish the club’s rules before awarding real rewards.</p>
+      <div class="cards">
+        <article class="card"><div class="card-icon" aria-hidden="true">🌱</div><h3>Seed</h3><p>Starting level · 0 points</p></article>
+        <article class="card"><div class="card-icon" aria-hidden="true">🌿</div><h3>Sprout</h3><p>Learning and showing up · 50 points</p></article>
+        <article class="card"><div class="card-icon" aria-hidden="true">🌾</div><h3>Grower</h3><p>Consistent verified participation · 150 points</p></article>
+        <article class="card"><div class="card-icon" aria-hidden="true">🏅</div><h3>Harvest Leader</h3><p>Sharing skills and supporting others · 350 points</p></article>
+      </div>
+      <p class="lead">Possible recognition: certificates, badges, leadership opportunities, or approved farm supplies. Agree on eligibility and costs with the adult organizers.</p>
+    </section>
+
+    <section id="tracker">
+      <p class="section-label">Try the idea</p>
+      <h2>Activity points demo</h2>
+      <p class="lead">Choose an activity to see how points and levels could work. This demo saves points only in this browser; it does not verify farm work or share member records.</p>
+      <article class="card">
+        <label class="team-search" for="activitySelect">Farm activity
+          <select id="activitySelect" style="width:100%;padding:13px 15px;border:1px solid #d5e2d5;border-radius:12px;color:var(--ink);background:white;font:inherit;">
+            <option value="10">Attend a farm skills session — 10 points</option>
+            <option value="15">Prepare compost or mulch — 15 points</option>
+            <option value="20">Plant or care for crops/seedlings — 20 points</option>
+            <option value="15">Complete a verified livestock-care activity — 15 points</option>
+            <option value="20">Record a harvest or reduce post-harvest loss — 20 points</option>
+            <option value="10">Share a skill with the group — 10 points</option>
+            <option value="15">Invite and orient a new member (organizer verified) — 15 points</option>
+          </select>
+        </label>
+        <button class="team-select" id="recordActivity" type="button">Record demo activity</button>
+        <p id="pointsSummary" class="team-status" aria-live="polite">0 points · Seed level</p>
+        <div style="height:12px;overflow:hidden;border-radius:99px;background:var(--mint);"><div id="levelProgress" style="height:100%;width:0%;border-radius:inherit;background:var(--leaf);transition:width .3s ease;"></div></div>
+        <p id="nextLevel" style="color:var(--muted);font-size:.9rem;">50 points to Sprout</p>
+        <button class="team-select" id="resetPoints" type="button">Reset demo points</button>
+      </article>
+    </section>
+
+    <section id="activities">
+      <p class="section-label">Come along</p>
+      <h2>Next skills meetup</h2>
+      <article class="event">
+        <div class="datebox"><strong>DD</strong><span>MONTH</span></div>
+        <div><h3>Digital skills workshop</h3><p>Add the confirmed date, time, public venue, and what participants should bring.</p></div>
+        <a href="#join">Ask to join →</a>
+      </article>
+    </section>
+
+    <section id="join">
+      <div class="join">
+        <p class="section-label">Everyone can help</p>
+        <h2>Be part of the club.</h2>
+        <p>Ask about the next group workshop or volunteer to help. Replace the example email below with a contact address managed by the organizers.</p>
+        <a class="button" href="mailto:your-community@example.com?subject=I%20want%20to%20help">Get in touch</a>
+      </div>
+    </section>
+
+    <section id="subscribe">
+      <p class="section-label">Support the club</p>
+      <h2>Join with a monthly membership</h2>
+      <p class="lead">Pay by card through IntaSend. The monthly fee is set by the adult club organizer. This subscription option uses recurring card billing; M-Pesa payments are not recurring.</p>
+      <form id="membershipForm" class="payment-form">
+        <label for="memberName">Your name
+          <input id="memberName" name="name" autocomplete="name" maxlength="90" required>
+        </label>
+        <label for="memberEmail">Email address
+          <input id="memberEmail" name="email" type="email" autocomplete="email" maxlength="254" required>
+        </label>
+        <p id="membershipPrice" class="payment-status" aria-live="polite">Membership price loads when the payment service is configured.</p>
+        <button class="button" id="membershipButton" type="submit" style="border:0;cursor:pointer;font:inherit;font-weight:800;">Continue to secure checkout</button>
+        <p id="membershipStatus" class="payment-status" role="status" aria-live="polite"></p>
+      </form>
+      <form id="onlinePaymentForm" class="payment-form">
+        <h3 style="margin:0;color:var(--forest);">Pay online once</h3>
+        <p class="lead" style="margin:0;font-size:.95rem;">Continue to IntaSend's hosted checkout to choose an available payment method for this one-time payment.</p>
+        <label for="onlineName">Your name
+          <input id="onlineName" autocomplete="name" maxlength="90" required>
+        </label>
+        <label for="onlineEmail">Email address
+          <input id="onlineEmail" type="email" autocomplete="email" maxlength="254" required>
+        </label>
+        <p id="onlinePaymentPrice" class="payment-status" aria-live="polite">The one-time amount loads when payments are configured.</p>
+        <button class="button" id="onlinePaymentButton" type="submit" style="border:0;cursor:pointer;font:inherit;font-weight:800;">Continue to online checkout</button>
+        <p id="onlinePaymentStatus" class="payment-status" role="status" aria-live="polite"></p>
+      </form>
+      <article class="payment-form">
+        <h3 style="margin:0;color:var(--forest);">Pay this month with M-Pesa</h3>
+        <p class="lead" style="margin:0;font-size:.95rem;">This sends a one-time STK Push prompt to your Safaricom phone. M-Pesa does not renew automatically; repeat this payment each month.</p>
+        <label for="mpesaPhone">M-Pesa phone number
+          <input id="mpesaPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="07XXXXXXXX" maxlength="12" required>
+        </label>
+        <button class="button" id="mpesaButton" type="button" style="border:0;cursor:pointer;font:inherit;font-weight:800;">Request M-Pesa prompt</button>
+        <p id="mpesaStatus" class="payment-status" role="status" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <section id="updates">
+      <p class="section-label">Stay in the loop</p>
+      <h2>Subscribe for farm-club updates</h2>
+      <p class="lead">Enter an email address and your email app will prepare a request for activity updates. This starter page does not store email addresses automatically.</p>
+      <form id="subscribeForm" class="event" style="grid-template-columns: 1fr auto;">
+        <label for="subscriberEmail" style="display:grid;gap:8px;color:var(--forest);font-weight:700;">Email address
+          <input id="subscriberEmail" type="email" placeholder="you@example.com" required style="width:100%;padding:13px 15px;border:1px solid #d5e2d5;border-radius:12px;font:inherit;">
+        </label>
+        <button class="button" type="submit" style="border:0;cursor:pointer;font:inherit;font-weight:800;">Subscribe</button>
+        <p id="subscribeResponse" role="status" style="grid-column:1/-1;margin:0;color:var(--muted);"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>Community Farm &amp; Production Club · Add your community name</footer>
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("community-site-theme");
+    if (savedTheme === "dark") document.body.classList.add("dark");
+    const updateThemeButton = () => {
+      const dark = document.body.classList.contains("dark");
+      themeToggle.setAttribute("aria-pressed", String(dark));
+      themeToggle.textContent = dark ? "☀️ Light mode" : "🌙 Dark mode";
+    };
+    updateThemeButton();
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      localStorage.setItem("community-site-theme", document.body.classList.contains("dark") ? "dark" : "light");
+      updateThemeButton();
+    });
+
+    let selectedTeam = "Any team";
+    const teamStatus = document.getElementById("teamStatus");
+    document.querySelectorAll(".team-select").forEach((button) => {
+      button.addEventListener("click", () => {
+        selectedTeam = button.dataset.team;
+        document.querySelectorAll(".team-select").forEach((other) => {
+          const selected = other === button;
+          other.setAttribute("aria-pressed", String(selected));
+          other.textContent = selected ? "Selected ✓" : "I’m interested";
+        });
+        teamStatus.textContent = `You selected: ${selectedTeam}. Subscribe below to request updates.`;
+      });
+    });
+
+    const teamSearch = document.getElementById("teamSearch");
+    teamSearch.addEventListener("input", () => {
+      const query = teamSearch.value.trim().toLowerCase();
+      let visibleCount = 0;
+      document.querySelectorAll(".team-card").forEach((card) => {
+        const matches = card.textContent.toLowerCase().includes(query);
+        card.hidden = !matches;
+        if (matches) visibleCount++;
+      });
+      document.getElementById("noTeams").style.display = visibleCount ? "none" : "block";
+    });
+
+    const levels = [
+      { name: "Seed", min: 0 },
+      { name: "Sprout", min: 50 },
+      { name: "Grower", min: 150 },
+      { name: "Harvest Leader", min: 350 }
+    ];
+    const pointsKey = "community-farm-demo-points";
+    let points = Number(localStorage.getItem(pointsKey) || 0);
+    const renderPoints = () => {
+      let levelIndex = 0;
+      for (let i = 1; i < levels.length; i++) if (points >= levels[i].min) levelIndex = i;
+      const current = levels[levelIndex];
+      const next = levels[levelIndex + 1];
+      document.getElementById("pointsSummary").textContent = `${points} points · ${current.name} level`;
+      if (next) {
+        const progress = Math.min(100, ((points - current.min) / (next.min - current.min)) * 100);
+        document.getElementById("levelProgress").style.width = `${progress}%`;
+        document.getElementById("nextLevel").textContent = `${Math.max(0, next.min - points)} points to ${next.name}`;
+      } else {
+        document.getElementById("levelProgress").style.width = "100%";
+        document.getElementById("nextLevel").textContent = "Top demo level reached. Organizer verification is still required for real recognition.";
+      }
+    };
+    renderPoints();
+    document.getElementById("recordActivity").addEventListener("click", () => {
+      points += Number(document.getElementById("activitySelect").value);
+      localStorage.setItem(pointsKey, String(points));
+      renderPoints();
+    });
+    document.getElementById("resetPoints").addEventListener("click", () => {
+      points = 0;
+      localStorage.removeItem(pointsKey);
+      renderPoints();
+    });
+
+    const membershipForm = document.getElementById("membershipForm");
+    const membershipStatus = document.getElementById("membershipStatus");
+    const membershipButton = document.getElementById("membershipButton");
+    fetch("/api/config").then(async (response) => {
+      if (!response.ok) throw new Error("Payment service is not configured.");
+      return response.json();
+    }).then((config) => {
+      document.getElementById("membershipPrice").textContent = `KES ${Number(config.amount).toLocaleString()} per month · Recurring card payment`;
+      document.getElementById("onlinePaymentPrice").textContent = `KES ${Number(config.amount).toLocaleString()} · One-time payment`;
+      if (!config.onlineCheckoutEnabled) {
+        document.getElementById("onlinePaymentButton").disabled = true;
+        document.getElementById("onlinePaymentStatus").textContent = "Ask the organizer to add the IntaSend publishable key to enable online checkout.";
+      }
+    }).catch(() => {
+      document.getElementById("membershipPrice").textContent = "Payments are not configured yet. Ask the adult club organizer to finish setup.";
+    });
+    if (new URLSearchParams(window.location.search).get("membership") === "setup") {
+      membershipStatus.textContent = "Card setup page completed. The organizer should confirm the subscription status with IntaSend.";
+    }
+    if (new URLSearchParams(window.location.search).get("payment") === "online") {
+      document.getElementById("onlinePaymentStatus").textContent = "Returned from checkout. The organizer should confirm payment status in IntaSend before recording membership.";
+    }
+    membershipForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      membershipStatus.textContent = "Connecting securely to IntaSend…";
+      membershipButton.disabled = true;
+      try {
+        const response = await fetch("/api/subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: document.getElementById("memberName").value.trim(),
+            email: document.getElementById("memberEmail").value.trim()
+          })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not start checkout.");
+        if (!result.setup_url) throw new Error("IntaSend did not return a subscription setup link.");
+        window.location.assign(result.setup_url);
+      } catch (error) {
+        membershipStatus.textContent = error.message || "Could not start checkout. Please try again later.";
+        membershipButton.disabled = false;
+      }
+    });
+
+    document.getElementById("onlinePaymentForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const status = document.getElementById("onlinePaymentStatus");
+      const button = document.getElementById("onlinePaymentButton");
+      status.textContent = "Opening secure IntaSend checkout…";
+      button.disabled = true;
+      try {
+        const response = await fetch("/api/online-checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: document.getElementById("onlineName").value.trim(),
+            email: document.getElementById("onlineEmail").value.trim()
+          })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not start online checkout.");
+        if (!result.url) throw new Error("IntaSend did not return a checkout link.");
+        window.location.assign(result.url);
+      } catch (error) {
+        status.textContent = error.message || "Could not start online checkout. Please try again later.";
+        button.disabled = false;
+      }
+    });
+
+    document.getElementById("mpesaButton").addEventListener("click", async () => {
+      const status = document.getElementById("mpesaStatus");
+      const button = document.getElementById("mpesaButton");
+      const phone = document.getElementById("mpesaPhone").value.trim();
+      if (!phone) {
+        status.textContent = "Enter the Safaricom number that should receive the prompt.";
+        return;
+      }
+      status.textContent = "Requesting an M-Pesa prompt…";
+      button.disabled = true;
+      try {
+        const response = await fetch("/api/mpesa", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ phone_number: phone })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not request the M-Pesa prompt.");
+        status.textContent = `Prompt sent for KES ${Number(result.amount).toLocaleString()}. Check your phone and approve it in the M-Pesa prompt. Payment status: ${result.state}.`;
+      } catch (error) {
+        status.textContent = error.message || "Could not request the M-Pesa prompt. Please try again.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    document.getElementById("subscribeForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const email = document.getElementById("subscriberEmail").value.trim();
+      const recipient = "your-community@example.com"; // Replace with the group's contact email.
+      const subject = encodeURIComponent("Subscribe me to community project updates");
+      const body = encodeURIComponent(`Please add ${email} to the farm-club updates list. My team of interest: ${selectedTeam}.`);
+      document.getElementById("subscribeResponse").textContent = "Your email app should open with a request. Press Send there to complete it.";
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
