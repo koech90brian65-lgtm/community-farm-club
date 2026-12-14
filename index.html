@@ -361,6 +361,10 @@
       }
     }).catch(() => {
       document.getElementById("membershipPrice").textContent = "Payments are not configured yet. Ask the adult club organizer to finish setup.";
+      document.getElementById("onlinePaymentPrice").textContent = "Online payments are unavailable until the backend is deployed.";
+      membershipButton.disabled = true;
+      document.getElementById("onlinePaymentButton").disabled = true;
+      document.getElementById("mpesaButton").disabled = true;
     });
     if (new URLSearchParams(window.location.search).get("membership") === "setup") {
       membershipStatus.textContent = "Card setup page completed. The organizer should confirm the subscription status with IntaSend.";
